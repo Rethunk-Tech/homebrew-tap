@@ -271,15 +271,15 @@ grep -q 'download/v9.9.9/mortar-linux-aarch64.AppImage' Formula/mortar.rb
 cp "$tmp/saved/Formula/mortar.rb" Formula/mortar.rb
 
 curl_get_src=$(awk '/^curl_get\(\)/,/^}/' scripts/update.sh)
-printf '%s\n' "$curl_get_src" | grep -q -- '-L' || {
+grep -q -- '-L' < <(printf '%s\n' "$curl_get_src") || {
   echo "curl_get lacks -L; GitHub release assets 302" >&2
   exit 1
 }
-printf '%s\n' "$curl_get_src" | grep -q -- '--max-redirs' || {
+grep -q -- '--max-redirs' < <(printf '%s\n' "$curl_get_src") || {
   echo "curl_get lacks --max-redirs" >&2
   exit 1
 }
-printf '%s\n' "$curl_get_src" | grep -q 'objects.githubusercontent.com' || {
+grep -q 'objects.githubusercontent.com' < <(printf '%s\n' "$curl_get_src") || {
   echo "curl_get lacks GitHub asset host allowlist" >&2
   exit 1
 }
@@ -693,7 +693,7 @@ grep -q 'rgit: skip: no matching release' "$tmp/skip.err"
 [ ! -f Formula/rgit.rb ]
 [ ! -d bucket ] || [ ! -f bucket/rgit.json ]
 
-if awk '/^on:/{p=1} p&&/^jobs:/{exit} p' .github/workflows/brew-test.yml | grep -q pull_request; then
+if grep -q pull_request < <(awk '/^on:/{p=1} p&&/^jobs:/{exit} p' .github/workflows/brew-test.yml); then
   echo "brew-test.yml installs formulas on pull_request" >&2
   exit 1
 fi
