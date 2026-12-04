@@ -41,7 +41,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --cached --name-only | grep -qx Formula/mortar.rb &&
+          if grep -qx Formula/mortar.rb < <(git diff --cached --name-only) &&
             [ "$(git diff --cached --name-only | wc -l)" -eq 1 ]; then
             git commit -m "mortar: $(grep -m1 -o 'download/v[^/]*' Formula/mortar.rb | cut -d/ -f2)"
           else
