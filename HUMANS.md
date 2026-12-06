@@ -8,7 +8,7 @@ User install is in `README.md`. This file is how to operate the tap.
 
 1. Follows `https://github.com/<repo>/releases/latest` (HTTPS only, 10s connect / 60s total).
 2. Accepts a tag matching `^v[0-9][0-9A-Za-z._-]*$`.
-3. Substitutes `{VERSION}` in asset names with the tag minus a leading `v`. Downloads checksums for that tag: Mortar uses `SHA256SUMS` plus `SHA256SUMS.asc`; `sha256sums` tools use `SHA256SUMS`.
+3. Substitutes `{VERSION}` in asset names with the tag minus a leading `v`. Downloads checksums for that tag: Mortar and `gpgsums` tools use `SHA256SUMS` plus `SHA256SUMS.asc`, verified against `scripts/rethunk-release-signing.pub.asc`; `sha256sums` tools use `SHA256SUMS` over HTTPS only.
 
 ### Mortar (signed SHA256SUMS)
 
@@ -18,9 +18,9 @@ User install is in `README.md`. This file is how to operate the tap.
 
 Exit 0 with no rewrite if the formula already points at that tag. A Mortar release without those AppImage hashes, or without a signature from that key, fails the run. Do not send this repo's GitHub token to `Rethunk-Tech/mortar`.
 
-### Other tools (HTTPS checksums)
+### Other tools (`gpgsums` signed with the release key, `sha256sums` HTTPS only)
 
-Trust model: GitHub HTTPS for `/releases/latest` and for checksum files; asset SHA-256 values must appear in `SHA256SUMS`. There is no GPG signature check (only Mortar publishes `SHA256SUMS.asc`).
+Trust model: GitHub HTTPS for `/releases/latest` and for checksum files; asset SHA-256 values must appear in `SHA256SUMS`. `gpgsums` tools also verify `SHA256SUMS.asc` against the Rethunk.Tech release key; `sha256sums` tools have no signature check.
 
 If the latest tag cannot be resolved, checksum files are missing, or the linux-amd64/linux-arm64 assets named in the table are absent (or darwin assets are named but missing), that tool is skipped (info on stderr) and no placeholder formula is written. A matching linux pair creates `Formula/<name>.rb` on first sight and overwrites it on later tags. Linux-only tools get `depends_on :linux`; tools with darwin assets also emit `on_macos` url/sha256 pairs. Bare install copies the downloaded file to `cmd`; archive install installs the binary at the tarball root with `bin.install`; a `+man` suffix on install adds a `completions-man` resource (`<cmd>-completions-man.tar.gz`, hash from the signed sums; a missing asset skips the tool) and installs bash, zsh, fish completions and the man page; tree install (`engined`) installs the whole tarball under `libexec` and symlinks the binary into `bin`. A windows-amd64 asset with a matching hash also writes `bucket/<name>.json` (Scoop); tools without that asset have no Scoop manifest.
 
@@ -28,7 +28,7 @@ Do not send this repo's GitHub token to upstream release repos.
 
 ## Checks
 
-From the repo root: `gate`. Detection covers actionlint and shellcheck; `.gate.toml` adds `scripts/test-rewrite.sh`. Lefthook `pre-push` runs `gate` only.
+From the repo root: `gate` (`gate --list` shows the set; `.gate.toml` adds `scripts/test-rewrite.sh` and the e2e `brew-test`). Lefthook `pre-push` runs `gate` only.
 
 ## Workflows
 
