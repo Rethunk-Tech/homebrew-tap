@@ -12,11 +12,11 @@ class Rgit < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/rethunk-git-cli/releases/download/v3.0.7/rgit-v3.0.7-linux-arm64"
-      sha256 "058a6003daf369867cde43df1e9c584f9717e25342b7bddb3bfe3131fea6c6a8"
+      url "https://github.com/Rethunk-Tech/rethunk-git-cli/releases/download/v4.0.0/rgit-v4.0.0-linux-arm64"
+      sha256 "054e23605f8e01ab60d00da49735d4ae4bc9493cd748fff4ec3987ea49be41a3"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/rethunk-git-cli/releases/download/v3.0.7/rgit-v3.0.7-linux-amd64"
-      sha256 "93ca0dd20e333144d850684041bb627307e9ab2d721a40806f2e708e8ddff274"
+      url "https://github.com/Rethunk-Tech/rethunk-git-cli/releases/download/v4.0.0/rgit-v4.0.0-linux-amd64"
+      sha256 "b7c10f36bb9e486737b1a18a9f95fb29b9dec18a3bde9a60c271ca25ae299528"
     else
       odie "rgit is only packaged for Linux x86_64 and aarch64"
     end

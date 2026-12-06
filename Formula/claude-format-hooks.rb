@@ -10,11 +10,11 @@ class ClaudeFormatHooks < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.5.6/format-dispatch-darwin-arm64"
-      sha256 "554f28d2a51c68217885ebefa43d8b2736ae1b1b4c30397de5f49463bb6aa469"
+      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.6.0/format-dispatch-darwin-arm64"
+      sha256 "e009358cfe144d714be46e2cd9213bb2f1f36abfe79af1de26585881e43b8ca7"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.5.6/format-dispatch-darwin-amd64"
-      sha256 "424b9ef46fb2b24a9fc6930ea2ca1222a6e4b5fa2da35ca7b65d0317bc871803"
+      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.6.0/format-dispatch-darwin-amd64"
+      sha256 "572a86cdbf6c04bf5ac3ebc953f15b2da3c504e01b13d60b8ee9c689d1b63082"
     else
       odie "claude-format-hooks is only packaged for macOS and Linux x86_64 and aarch64"
     end
@@ -22,11 +22,11 @@ class ClaudeFormatHooks < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.5.6/format-dispatch-linux-arm64"
-      sha256 "f309f28a6f5fdc521a8f009f13b1b2fa5d4079e4d419fddc00b9afb4aa068b7b"
+      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.6.0/format-dispatch-linux-arm64"
+      sha256 "eae5537dbc43cf56afb851449e850c0d5ae0917d8a3a0819db83f983bc65ef24"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.5.6/format-dispatch-linux-amd64"
-      sha256 "132e9b699d1c4e1c6e7da75af0a0f3fdf20c15cc4de08096dda981fd4911c32c"
+      url "https://github.com/Rethunk-Tech/claude-format-hooks/releases/download/v0.6.0/format-dispatch-linux-amd64"
+      sha256 "afb10132c5d4e437d23c2a403362390527cbaea40c8b5ff1d4cc39ef717f25dc"
     else
       odie "claude-format-hooks is only packaged for macOS and Linux x86_64 and aarch64"
     end

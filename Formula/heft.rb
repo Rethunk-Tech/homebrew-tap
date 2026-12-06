@@ -11,17 +11,17 @@ class Heft < Formula
   depends_on :linux
 
   resource "completions-man" do
-    url "https://github.com/Rethunk-Tech/heft/releases/download/v0.13.0/heft-completions-man.tar.gz"
-    sha256 "9fcb2652db431ecb2043ba90c886c20c2061d50200d799a0ad3b38fa281e254d"
+    url "https://github.com/Rethunk-Tech/heft/releases/download/v0.13.1/heft-completions-man.tar.gz"
+    sha256 "47db41f19c2e9ace135698726d24315699874165d08901bb21b34bc5a5e56c25"
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/heft/releases/download/v0.13.0/heft-linux-arm64"
-      sha256 "39a28f87dbfbed01dbe2a5e97bae16e47f0073ad52793a8c1a3f9dc2048f823a"
+      url "https://github.com/Rethunk-Tech/heft/releases/download/v0.13.1/heft-linux-arm64"
+      sha256 "c4ce9f584c92bd9d049942b549394f80956483005b1b10b5e868e9ef43862d83"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/heft/releases/download/v0.13.0/heft-linux-amd64"
-      sha256 "bac8e2331c2137917ba6a8e1f4fd87f120d86eba00a1c78ebfd47829df887a6d"
+      url "https://github.com/Rethunk-Tech/heft/releases/download/v0.13.1/heft-linux-amd64"
+      sha256 "f1f0f3d973954b42990a5f18a9b3fd67b63dc97a8f0aca7c6fa22f54117fe5f5"
     else
       odie "heft is only packaged for Linux x86_64 and aarch64"
     end
