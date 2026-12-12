@@ -591,6 +591,7 @@ grep -q 'agent claude:' Formula/engined.rb
 grep -F -q 'inreplace Dir[share/"systemd/user/*.service"], "/@ENGINED_LIBEXEC@", opt_libexec.to_s' Formula/engined.rb
 grep -F -q 'systemctl --user enable --now #{(opt_pkgshare/"enable").read.split.join(" ")}' Formula/engined.rb
 grep -F -q 'sudo loginctl enable-linger' Formula/engined.rb
+grep -F -q 'for f in #{opt_share}/systemd/user/*; do [ -e ~/.config/systemd/user/' Formula/engined.rb
 # The man pages install inside install(), ahead of the units' early return.
 awk '/def install/{i=1} i&&/fish_completion.install/{m=NR} i&&/return unless/{r=NR} END{exit !(m && r && m < r)}' Formula/engined.rb
 grep -q 'engined-completions-man.tar.gz' Formula/engined.rb

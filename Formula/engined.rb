@@ -49,9 +49,10 @@ class Engined < Formula
     <<~EOS
       engined runs as systemd --user services. As each user that wants them, link and start them once:
         mkdir -p ~/.config/systemd/user
-        ln -sf #{opt_share}/systemd/user/* ~/.config/systemd/user/
+        for f in #{opt_share}/systemd/user/*; do [ -e ~/.config/systemd/user/${f##*/} ] || ln -s "$f" ~/.config/systemd/user/; done
         systemctl --user daemon-reload
         systemctl --user enable --now #{(opt_pkgshare/"enable").read.split.join(" ")}
+      A unit file you already have there is kept; delete it first to use brew's.
       Then open the address `engined --configsvc-url` prints.
       To keep them running after you log out: sudo loginctl enable-linger $USER
     EOS
