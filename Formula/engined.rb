@@ -11,17 +11,17 @@ class Engined < Formula
   depends_on :linux
 
   resource "completions-man" do
-    url "https://github.com/Rethunk-Tech/engined/releases/download/v0.3.7/engined-completions-man.tar.gz"
-    sha256 "fcd41b1b1bbd62f858409248b60ee1f99c2d80ef53aa99704316370f49481d92"
+    url "https://github.com/Rethunk-Tech/engined/releases/download/v0.4.1/engined-completions-man.tar.gz"
+    sha256 "182f33f0bbbf68687b44b7cf6f1753e9eb1631b03fedac94b73d13789a176ec5"
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.3.7/engined-linux-arm64.tar.gz"
-      sha256 "b90ede54bcb48c8b0ec20b821fad59a404cf5d2930dc3f76ccfb41cd3a646be5"
+      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.4.1/engined-linux-arm64.tar.gz"
+      sha256 "b691c85f0c4e9e425808d376b5735b317479fdd033e41258b0813e697e967e71"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.3.7/engined-linux-amd64.tar.gz"
-      sha256 "907c7f0212944b4ecf602df65583d0fb6aa53f614cf708eda5fc954a7f831842"
+      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.4.1/engined-linux-amd64.tar.gz"
+      sha256 "448be246c025235ffc70be3582f487e1c926ed6695be745d6869d32192d6eeac"
     else
       odie "engined is only packaged for Linux x86_64 and aarch64"
     end
