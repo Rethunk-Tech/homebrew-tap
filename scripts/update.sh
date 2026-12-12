@@ -3,7 +3,7 @@
 # Mortar hashes come from SHA256SUMS after GPG verification against the vendored
 # Mortar packages key. Other tools trust SHA256SUMS
 # fetched over HTTPS from GitHub and the asset hashes listed in them. gpgsums tools (rgit, gate,
-# heft, engined, claude-format-hooks) additionally need SHA256SUMS.asc signed by the Rethunk.Tech
+# heft, engined) additionally need SHA256SUMS.asc signed by the Rethunk.Tech
 # release key; an unsigned newer release is refused and fails the run, the old manifest stays. A Mortar
 # release without a signed SHA256SUMS is rejected. Other tools with no matching
 # linux assets are skipped.

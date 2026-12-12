@@ -376,13 +376,13 @@ fi
 grep -q 'non-GitHub host' "$tmp/evilredir.err"
 cp "$tmp/saved/Formula/mortar.rb" Formula/mortar.rb
 
-# Table: six tools, GPG only for Mortar, Scoop only when a windows-amd64 asset is named.
+# Table: five tools, GPG only for Mortar, Scoop only when a windows-amd64 asset is named.
 got=$(awk -f scripts/parse-tools.awk scripts/tools.tsv)
-[ "$(printf '%s\n' "$got" | wc -l)" -eq 6 ]
+[ "$(printf '%s\n' "$got" | wc -l)" -eq 5 ]
 [ "$(printf '%s\n' "$got" | awk -F'|' '$3=="gpg" {print $1}')" = mortar ]
-[ "$(printf '%s\n' "$got" | awk -F'|' '$3=="gpgsums" {print $1}' | tr '\n' ' ')" = "rgit gate heft engined claude-format-hooks " ]
-[ "$(printf '%s\n' "$got" | awk -F'|' '$6!="" {print $1}' | tr '\n' ' ')" = "rgit gate claude-format-hooks " ]
-[ "$(printf '%s\n' "$got" | awk -F'|' '$10!="" {print $1}' | tr '\n' ' ')" = "gate claude-format-hooks " ]
+[ "$(printf '%s\n' "$got" | awk -F'|' '$3=="gpgsums" {print $1}' | tr '\n' ' ')" = "rgit gate heft engined " ]
+[ "$(printf '%s\n' "$got" | awk -F'|' '$6!="" {print $1}' | tr '\n' ' ')" = "rgit gate " ]
+[ "$(printf '%s\n' "$got" | awk -F'|' '$10!="" {print $1}' | tr '\n' ' ')" = "gate " ]
 
 if echo 'too|few' | awk -f scripts/parse-tools.awk >"$tmp/nf.out" 2>"$tmp/nf.err"; then
   echo "parse-tools.awk accepted a short row" >&2
@@ -447,14 +447,6 @@ $(h64 ae)  engined-linux-amd64.tar.gz
 $(h64 af)  engined-linux-arm64.tar.gz
 $(h64 a8)  engined-completions-man.tar.gz
 EOF
-cfh_sums=$tmp/cfh.SHA256SUMS
-cat >"$cfh_sums" <<EOF
-$(h64 a1)  format-dispatch-linux-amd64
-$(h64 a2)  format-dispatch-linux-arm64
-$(h64 a3)  format-dispatch-darwin-amd64
-$(h64 a4)  format-dispatch-darwin-arm64
-$(h64 a5)  format-dispatch-windows-amd64.exe
-EOF
 rm -f "$bin/gpg" # the earlier cases stub gpg; these verify with the real one
 rel_gnupg=$tmp/rel-gnupg
 install -d -m 700 "$rel_gnupg"
@@ -463,7 +455,7 @@ RELEASE_UPDATE_FPR=$(GNUPGHOME=$rel_gnupg gpg --batch --list-secret-keys --with-
 RELEASE_UPDATE_KEYRING=$tmp/rel-keyring.asc
 export RELEASE_UPDATE_FPR RELEASE_UPDATE_KEYRING
 GNUPGHOME=$rel_gnupg gpg --batch --export --armor >"$RELEASE_UPDATE_KEYRING"
-for f in rgit gate heft engined cfh; do
+for f in rgit gate heft engined; do
   GNUPGHOME=$rel_gnupg gpg --batch --quiet --armor --detach-sign -o "$tmp/$f.SHA256SUMS.asc" "$tmp/$f.SHA256SUMS"
 done
 
@@ -505,9 +497,6 @@ if [ "\$head" = 1 ]; then
     */engined/releases/latest)
       echo "https://github.com/Rethunk-Tech/engined/releases/tag/v1.2.3"
       ;;
-    *claude-format-hooks/releases/latest)
-      echo "https://github.com/Rethunk-Tech/claude-format-hooks/releases/tag/v1.2.3"
-      ;;
     *)
       echo "https://github.com/Rethunk-Tech/skip/releases/tag/latest"
       ;;
@@ -525,12 +514,10 @@ case \$url in
   *rethunk-gate-cli/*/SHA256SUMS.asc) cp "$tmp/gate.SHA256SUMS.asc" "\$dest" ;;
   */heft/*/SHA256SUMS.asc) cp "$tmp/heft.SHA256SUMS.asc" "\$dest" ;;
   */engined/*/SHA256SUMS.asc) cp "$tmp/engined.SHA256SUMS.asc" "\$dest" ;;
-  *claude-format-hooks/*/SHA256SUMS.asc) cp "$tmp/cfh.SHA256SUMS.asc" "\$dest" ;;
   *rethunk-git-cli/*/SHA256SUMS) cp "$rgit_sums" "\$dest" ;;
   *rethunk-gate-cli/*/SHA256SUMS) cp "$gate_sums" "\$dest" ;;
   */heft/*/SHA256SUMS) cp "$heft_sums" "\$dest" ;;
   */engined/*/SHA256SUMS) cp "$engined_sums" "\$dest" ;;
-  *claude-format-hooks/*/SHA256SUMS) cp "$cfh_sums" "\$dest" ;;
   *) exit 22 ;;
 esac
 printf '%s\n' "\$url"
@@ -542,7 +529,7 @@ EOF
 # is committed (the EXIT trap restores Formula/).
 sed -i 's|/download/v[^/]*/|/download/v0.3.5/|' Formula/mortar.rb
 # The committed formulas are newer than the stub's v1.2.3, which update.sh would refuse as a rollback.
-rm -rf Formula/rgit.rb Formula/gate.rb Formula/heft.rb Formula/engined.rb Formula/claude-format-hooks.rb bucket
+rm -rf Formula/rgit.rb Formula/gate.rb Formula/heft.rb Formula/engined.rb bucket
 stub_multi_url create
 if ! PATH="$bin:$PATH" scripts/update.sh >"$tmp/create.out" 2>"$tmp/create.err"; then
   echo "update.sh failed to create formulas from matching releases" >&2
@@ -605,20 +592,10 @@ grep -q 'engined-completions-man.tar.gz' Formula/engined.rb
 grep -q "$(h64 a8)" Formula/engined.rb
 grep -q 'fish_completion.install "engined.fish"' Formula/engined.rb
 
-grep -q 'claude-format-hooks v1.2.3' "$tmp/create.out"
-grep -q 'class ClaudeFormatHooks ' Formula/claude-format-hooks.rb
-grep -q 'bin.install File.basename(stable.url) => "format-dispatch"' Formula/claude-format-hooks.rb
-grep -q 'format-dispatch --version' Formula/claude-format-hooks.rb
-grep -q 'download/v1.2.3/format-dispatch-darwin-amd64' Formula/claude-format-hooks.rb
 for f in Formula/*.rb; do ruby -c "$f" >/dev/null || {
   echo "$f is not valid Ruby" >&2
   exit 1
 }; done
-grep -q "$(h64 a1)" Formula/claude-format-hooks.rb
-grep -q "$(h64 a2)" Formula/claude-format-hooks.rb
-[ -f bucket/claude-format-hooks.json ]
-grep -q 'format-dispatch-windows-amd64.exe' bucket/claude-format-hooks.json
-grep -q '"format-dispatch"' bucket/claude-format-hooks.json
 
 # Update: existing formula moves to the new tag (same fixture sums).
 PATH="$bin:$PATH" scripts/update.sh >"$tmp/current.out" 2>"$tmp/current.err" || {
@@ -681,7 +658,7 @@ fi
 grep -q 'rgit v1.2.3: SHA256SUMS not signed' "$tmp/wrongkey.err"
 grep -q 'download/v0.1.0/rgit-v0.1.0-linux-amd64' Formula/rgit.rb
 
-rm -f Formula/rgit.rb Formula/gate.rb Formula/heft.rb Formula/engined.rb Formula/claude-format-hooks.rb
+rm -f Formula/rgit.rb Formula/gate.rb Formula/heft.rb Formula/engined.rb
 rm -rf bucket
 stub_multi_url skip
 if ! PATH="$bin:$PATH" scripts/update.sh >"$tmp/skip.out" 2>"$tmp/skip.err"; then
