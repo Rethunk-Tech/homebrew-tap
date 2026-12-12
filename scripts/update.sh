@@ -92,12 +92,34 @@ EOT
     # resolves its own real path, so the bin symlink reaches them in libexec. Reading a spec is the
     # cheapest check that fails without that tree: --doctor exits 0 or 1 by what the host has (docker,
     # keyring) but reports each agent only after the spec loads.
+    # A tarball with a systemd/ directory ships --user units naming /@ENGINED_LIBEXEC@ for wherever
+    # it is unpacked, plus systemd/enable listing the units to enable; brew cannot write to the
+    # user's home, so the caveats say how to link and start them.
     bun_dep=""
     install_block=$(
       cat <<EOT
   def install
     libexec.install Dir["*"]
-    bin.install_symlink libexec/"${cmd}"
+    bin.install_symlink libexec/"${cmd}"__MAN__
+    return unless (libexec/"systemd").exist?
+
+    (pkgshare/"enable").write((libexec/"systemd/enable").read)
+    (share/"systemd/user").install Dir[libexec/"systemd/*.{service,timer}"]
+    inreplace Dir[share/"systemd/user/*.service"], "/@ENGINED_LIBEXEC@", opt_libexec.to_s
+  end
+
+  def caveats
+    return unless (opt_pkgshare/"enable").exist?
+
+    <<~EOS
+      ${cmd} runs as systemd --user services. As each user that wants them, link and start them once:
+        mkdir -p ~/.config/systemd/user
+        ln -sf #{opt_share}/systemd/user/* ~/.config/systemd/user/
+        systemctl --user daemon-reload
+        systemctl --user enable --now #{(opt_pkgshare/"enable").read.split.join(" ")}
+      Then open the address \`${cmd} --configsvc-url\` prints.
+      To keep them running after you log out: sudo loginctl enable-linger \$USER
+    EOS
   end
 EOT
     )
@@ -106,7 +128,7 @@ EOT
   test do
     assert_match version.to_s, shell_output("#{bin}/${cmd} --version")
     ENV["XDG_CONFIG_HOME"] = testpath/"config"
-    assert_match "agent claude: runs through bunx", shell_output("#{bin}/${cmd} --doctor 2>&1; true")
+    assert_match "agent claude:", shell_output("#{bin}/${cmd} --doctor 2>&1; true")
   end
 EOT
     )
@@ -152,8 +174,13 @@ EOF
     end
 EOF
     )
-    install_block=${install_block%$'\n'  end}${man_install}$'\n  end'
+    if [[ $install_block == *__MAN__* ]]; then
+      install_block=${install_block/__MAN__/$man_install}
+    else
+      install_block=${install_block%$'\n'  end}${man_install}$'\n  end'
+    fi
   fi
+  install_block=${install_block/__MAN__/}
   cat >"Formula/${name}.rb" <<EOF
 class ${class} < Formula
   desc "${desc}"

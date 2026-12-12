@@ -11,17 +11,17 @@ class Engined < Formula
   depends_on :linux
 
   resource "completions-man" do
-    url "https://github.com/Rethunk-Tech/engined/releases/download/v0.4.1/engined-completions-man.tar.gz"
-    sha256 "182f33f0bbbf68687b44b7cf6f1753e9eb1631b03fedac94b73d13789a176ec5"
+    url "https://github.com/Rethunk-Tech/engined/releases/download/v0.5.0/engined-completions-man.tar.gz"
+    sha256 "37139fd480e5d4f4d635dbb75c4f9c587bb02eafa4df16200e77bf9f51782839"
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.4.1/engined-linux-arm64.tar.gz"
-      sha256 "b691c85f0c4e9e425808d376b5735b317479fdd033e41258b0813e697e967e71"
+      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.5.0/engined-linux-arm64.tar.gz"
+      sha256 "0cccaac1a24e6fdc1303e8d4fbb765012c9b0dd7ce1e4661610634e7e0ae7472"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.4.1/engined-linux-amd64.tar.gz"
-      sha256 "448be246c025235ffc70be3582f487e1c926ed6695be745d6869d32192d6eeac"
+      url "https://github.com/Rethunk-Tech/engined/releases/download/v0.5.0/engined-linux-amd64.tar.gz"
+      sha256 "8bb2a9de691f3af0250ff7008ab9c2af7b59b6484444578c786797d3cda98322"
     else
       odie "engined is only packaged for Linux x86_64 and aarch64"
     end
@@ -36,11 +36,30 @@ class Engined < Formula
       fish_completion.install "engined.fish"
       man1.install "engined.1"
     end
+    return unless (libexec/"systemd").exist?
+
+    (pkgshare/"enable").write((libexec/"systemd/enable").read)
+    (share/"systemd/user").install Dir[libexec/"systemd/*.{service,timer}"]
+    inreplace Dir[share/"systemd/user/*.service"], "/@ENGINED_LIBEXEC@", opt_libexec.to_s
+  end
+
+  def caveats
+    return unless (opt_pkgshare/"enable").exist?
+
+    <<~EOS
+      engined runs as systemd --user services. As each user that wants them, link and start them once:
+        mkdir -p ~/.config/systemd/user
+        ln -sf #{opt_share}/systemd/user/* ~/.config/systemd/user/
+        systemctl --user daemon-reload
+        systemctl --user enable --now #{(opt_pkgshare/"enable").read.split.join(" ")}
+      Then open the address `engined --configsvc-url` prints.
+      To keep them running after you log out: sudo loginctl enable-linger $USER
+    EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/engined --version")
     ENV["XDG_CONFIG_HOME"] = testpath/"config"
-    assert_match "agent claude: runs through bunx", shell_output("#{bin}/engined --doctor 2>&1; true")
+    assert_match "agent claude:", shell_output("#{bin}/engined --doctor 2>&1; true")
   end
 end
