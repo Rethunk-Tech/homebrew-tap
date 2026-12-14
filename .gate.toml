@@ -1,3 +1,5 @@
+inert = ["**/*.md", "LICENSE", "CODEOWNERS"]
+
 # Detection only finds actionlint and shellcheck here; the formula rewrite
 # has no language toolchain to attach a test gate to.
 [gates.test]
