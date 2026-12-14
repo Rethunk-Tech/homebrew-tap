@@ -685,7 +685,7 @@ if grep -q 'go install' .github/workflows/ci.yml; then
   exit 1
 fi
 grep -q '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8' .github/workflows/ci.yml
-grep -Eq '[0-9a-f]{64}  $RUNNER_TEMP/gate" \| sha256sum -c' .github/workflows/ci.yml
+grep -Eq '[0-9a-f]{64}  .RUNNER_TEMP/gate" [|] sha256sum -c' .github/workflows/ci.yml
 
 for f in .github/workflows/*.yml; do
   if ! awk '
