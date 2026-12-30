@@ -10,11 +10,11 @@ class Gate < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.14.0/gate-darwin-arm64"
-      sha256 "bd99c760b7c7f38a180dc80b57423818bee3bce9be7ae608dfce9d9ea41cbc62"
+      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.15.0/gate-darwin-arm64"
+      sha256 "1472f78ff1cb9d66d2e740a0c8a6362626c5a12c0887c5cbb33c59189e8abee2"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.14.0/gate-darwin-amd64"
-      sha256 "76bed26e13c84393e6b0c54a3e72eaf9a90399254969cbcaccaa9d7031996163"
+      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.15.0/gate-darwin-amd64"
+      sha256 "341fb6bc03043c532937db0c9d926fd694414b8d41c5bbdfc30c4132660d8fe9"
     else
       odie "gate is only packaged for macOS and Linux x86_64 and aarch64"
     end
@@ -22,11 +22,11 @@ class Gate < Formula
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.14.0/gate-linux-arm64"
-      sha256 "5a2cb3ee27ae30a68cfc30d15a7f3ee9ec8992b4a7fd72c4436999ab2f006ddf"
+      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.15.0/gate-linux-arm64"
+      sha256 "25699ca0f928a01fe52519f8194b157be9a8bc4673aca3222ce6083e797a44e6"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.14.0/gate-linux-amd64"
-      sha256 "e8a803d4f1d5de5c10d79fb69547abad91637371179f746d255600630dd57779"
+      url "https://github.com/Rethunk-Tech/rethunk-gate-cli/releases/download/v0.15.0/gate-linux-amd64"
+      sha256 "50cfa229c71ec11630e4c3351cdc3e607eeafdda8c5bc130ad2e92ffb9a5a213"
     else
       odie "gate is only packaged for macOS and Linux x86_64 and aarch64"
     end
